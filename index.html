@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Chat — Intelligent Assistant</title>
+  <meta name="description" content="A modern, production-ready AI chat web application powered by the OpenAI Responses API." />
+  <meta name="theme-color" content="#0f0f10" />
+
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pygments.css') }}" />
+</head>
+<body>
+  <div id="app" class="app">
+    {% include "components/sidebar.html" %}
+    {% include "components/chat_window.html" %}
+    <div id="mobileSidebarBackdrop" class="mobile-sidebar-backdrop"></div>
+  </div>
+
+  {% include "components/modals.html" %}
+
+  <!-- App configuration injected from the server (config.py), read by chat.js -->
+  <script>
+    window.__APP_CONFIG__ = {
+      defaultModel: {{ default_model | tojson }},
+      defaultTemperature: {{ default_temperature | tojson }},
+      apiBase: "/api"
+    };
+  </script>
+
+  <script src="{{ url_for('static', filename='js/markdown.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
