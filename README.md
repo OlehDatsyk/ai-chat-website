@@ -1,6 +1,6 @@
 # 🤖 AI Chat Website
 
-A modern, production-ready, ChatGPT-style web application built with **Flask** and the **OpenAI Responses API**. Streaming responses, full conversation management, Markdown + syntax-highlighted rendering, dark/light themes, and a clean, extensible architecture — ready to open in Visual Studio Code and run in minutes.
+A modern, production-ready, ChatGPT-style web application built with **Flask** and the **OpenAI Responses API**. Streaming responses, full conversation management, Markdown + syntax-highlighted rendering, dark/light themes, and a clean, extensible architecture - ready to open in Visual Studio Code and run in minutes.
 
 ![status](https://img.shields.io/badge/status-production--ready-brightgreen) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -36,13 +36,13 @@ A modern, production-ready, ChatGPT-style web application built with **Flask** a
 
 ## Project Overview
 
-**AI Chat Website** is a full-stack reference implementation of an AI chat SaaS product. It demonstrates how to combine a lightweight Flask backend with the OpenAI **Responses API** to deliver a responsive, streaming chat experience — without a heavy frontend framework or a database server.
+**AI Chat Website** is a full-stack reference implementation of an AI chat SaaS product. It demonstrates how to combine a lightweight Flask backend with the OpenAI **Responses API** to deliver a responsive, streaming chat experience - without a heavy frontend framework or a database server.
 
 It is built to the standard expected of a production codebase:
 
-- Clean, layered architecture (routes → services → persistence)
+- Clean, layered architecture (routes -> services -> persistence)
 - Type-hinted, documented, PEP 8–compliant Python
-- No hardcoded secrets — 100% environment-variable driven
+- No hardcoded secrets - 100% environment-variable driven
 - Structured logging and consistent error handling throughout
 - A polished, accessible, responsive UI with dark/light themes
 
@@ -53,7 +53,7 @@ Use it as a starting point for your own AI product, a learning reference for the
 ### Interface
 - Modern, ChatGPT-like two-pane layout (sidebar + chat window)
 - **Streaming AI responses** rendered token-by-token in real time
-- **Conversation history** — persisted to disk, listed in a searchable sidebar
+- **Conversation history** - persisted to disk, listed in a searchable sidebar
 - **Markdown rendering** for assistant responses (headings, lists, tables, links, images, blockquotes)
 - **Syntax-highlighted code blocks** (client-side live highlighting + authoritative server-side Pygments rendering once a message finishes)
 - **Copy message** and **copy code block** buttons
@@ -76,7 +76,7 @@ Use it as a starting point for your own AI product, a learning reference for the
 - Built on the OpenAI **Responses API** (`client.responses.stream` / `client.responses.create`)
 - Configurable **system prompt** per conversation
 - Adjustable **temperature** and **model** per conversation, right from the header
-- Full **conversation memory** — prior turns are sent as context on every request
+- Full **conversation memory** - prior turns are sent as context on every request
 - Real **token-by-token streaming** over Server-Sent Events (SSE)
 - Optional **structured JSON output** mode (`json_mode`) for programmatic responses
 - **Markdown-first** responses by default, enforced via the system prompt
@@ -87,33 +87,33 @@ Use it as a starting point for your own AI product, a learning reference for the
 
 ```
 ai-chat-website/
-├── README.md                  # You are here
-├── LICENSE                    # MIT license
+├── README.md # You are here
+├── LICENSE # MIT license
 ├── .gitignore
-├── requirements.txt           # Python dependencies
-├── .env.example                # Environment variable template
-├── app.py                     # Flask entrypoint & API routes
-├── config.py                  # Centralized, typed configuration
-├── ai_service.py               # OpenAI Responses API integration
-├── conversation.py             # Conversation persistence layer
-├── utils.py                    # Logging, Markdown/Pygments, helpers
+├── requirements.txt # Python dependencies
+├── .env.example # Environment variable template
+├── app.py # Flask entrypoint & API routes
+├── config.py # Centralized, typed configuration
+├── ai_service.py # OpenAI Responses API integration
+├── conversation.py # Conversation persistence layer
+├── utils.py # Logging, Markdown/Pygments, helpers
 ├── templates/
-│   ├── index.html              # Single-page app shell
+│   ├── index.html # Single-page app shell
 │   └── components/
-│       ├── sidebar.html        # Conversation list partial
-│       ├── chat_window.html    # Header + message list + composer partial
-│       └── modals.html         # Dialogs, toasts, message <template>
+│       ├── sidebar.html # Conversation list partial
+│       ├── chat_window.html # Header + message list + composer partial
+│       └── modals.html # Dialogs, toasts, message <template>
 ├── static/
 │   ├── css/
-│   │   └── style.css           # Full stylesheet (themes, layout, components)
+│   │   └── style.css # Full stylesheet (themes, layout, components)
 │   ├── js/
-│   │   ├── chat.js             # App state, REST calls, SSE streaming, DOM wiring
-│   │   ├── theme.js            # Dark/light theme management
-│   │   └── markdown.js         # Client-side Markdown renderer + highlighter
+│   │   ├── chat.js # App state, REST calls, SSE streaming, DOM wiring
+│   │   ├── theme.js # Dark/light theme management
+│   │   └── markdown.js # Client-side Markdown renderer + highlighter
 │   └── images/
 │       └── favicon.svg
 └── data/
-    └── conversations.json      # Auto-created at runtime (gitignored)
+    └── conversations.json # Auto-created at runtime (gitignored)
 ```
 
 ## Architecture
@@ -121,35 +121,35 @@ ai-chat-website/
 The application follows a simple, explicit **layered architecture**:
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│  Browser (vanilla JS, no framework)                          │
-│  chat.js  ──  theme.js  ──  markdown.js                      │
-└───────────────▲────────────────────────────────┬─────────────┘
-                 │ JSON / SSE (fetch)              │
-┌───────────────┴────────────────────────────────▼─────────────┐
+┌───────────────────────────────────────────────────────────────┐
+│  Browser (vanilla JS, no framework)                           │
+│  chat.js  ──  theme.js  ──  markdown.js                       │
+└───────────────▲────────────────────────────────┬──────────────┘
+                │ JSON / SSE (fetch)             │
+┌───────────────┴────────────────────────────────▼──────────────┐
 │  Flask routes  (app.py)                                       │
-│  — request validation, SSE orchestration, error translation   │
+│  - request validation, SSE orchestration, error translation   │
 └───────────────▲───────────────────────────────┬───────────────┘
-                 │                                │
-     ┌───────────┴───────────┐        ┌──────────▼───────────┐
-     │  conversation.py       │        │  ai_service.py        │
-     │  ConversationStore      │        │  OpenAI Responses API │
-     │  (JSON-file persistence)│        │  wrapper (streaming)  │
-     └───────────┬───────────┘        └──────────┬───────────┘
-                 │                                │
+                 │                              │
+     ┌──────────┴──────────────┐      ┌─────────▼───────────────┐
+     │  conversation.py        │      │  ai_service.py          │
+     │  ConversationStore      │      │  OpenAI Responses API   │
+     │  (JSON-file persistence)│      │  wrapper (streaming)    │
+     └───────────┬─────────────┘      └──────────┬──────────────┘
+                 │                               │
         data/conversations.json          OpenAI API (network)
 
-     config.py  — single source of truth for all environment config
-     utils.py   — logging, Markdown/Pygments rendering, shared helpers
+     config.py  - single source of truth for all environment config
+     utils.py   - logging, Markdown/Pygments rendering, shared helpers
 ```
 
 **Design principles applied:**
 
-- **Single Responsibility** — each module owns exactly one concern (routing, persistence, AI integration, configuration, utilities).
-- **Dependency Inversion** — `app.py` depends on the `ConversationStore` and `ai_service` *interfaces* (function/class contracts), not on OpenAI SDK internals or file-storage details. Swapping JSON storage for a real database, or swapping providers, only requires editing one file.
-- **No hardcoded secrets** — everything flows through `config.py`, itself populated from environment variables via `python-dotenv`.
-- **Fail loud, fail safe** — configuration problems are logged at startup and surfaced via `/api/health`; AI/network errors are caught, logged, and turned into clear, user-safe messages instead of stack traces.
-- **Streaming-first** — chat responses are delivered over **Server-Sent Events**, giving a real-time typing effect without WebSockets or extra infrastructure.
+- **Single Responsibility** - each module owns exactly one concern (routing, persistence, AI integration, configuration, utilities).
+- **Dependency Inversion** - `app.py` depends on the `ConversationStore` and `ai_service` *interfaces* (function/class contracts), not on OpenAI SDK internals or file-storage details. Swapping JSON storage for a real database, or swapping providers, only requires editing one file.
+- **No hardcoded secrets** - everything flows through `config.py`, itself populated from environment variables via `python-dotenv`.
+- **Fail loud, fail safe** - configuration problems are logged at startup and surfaced via `/api/health`; AI/network errors are caught, logged, and turned into clear, user-safe messages instead of stack traces.
+- **Streaming-first** - chat responses are delivered over **Server-Sent Events**, giving a real-time typing effect without WebSockets or extra infrastructure.
 
 ## Technology Stack
 
@@ -162,17 +162,17 @@ The application follows a simple, explicit **layered architecture**:
 | Syntax highlighting| `Pygments` (server) with matching CSS classes reused client-side |
 | Config management | `python-dotenv`                                          |
 | HTTP (extensible) | `requests`                                               |
-| Persistence       | JSON file (`data/conversations.json`) — swappable         |
-| Deployment        | `gunicorn` (WSGI) — see [Deployment Guide](#deployment-guide) |
+| Persistence       | JSON file (`data/conversations.json`) - swappable         |
+| Deployment        | `gunicorn` (WSGI) - see [Deployment Guide](#deployment-guide) |
 
 ## Getting Started
 
 ### Prerequisites
 
-- **Python 3.12 or newer** — [python.org/downloads](https://www.python.org/downloads/)
-- **Visual Studio Code** — [code.visualstudio.com](https://code.visualstudio.com/)
+- **Python 3.12 or newer** - [python.org/downloads](https://www.python.org/downloads/)
+- **Visual Studio Code** - [code.visualstudio.com](https://code.visualstudio.com/)
 - The VS Code **Python extension** (`ms-python.python`)
-- An **OpenAI API key** — see [step 5](#5-obtain-an-openai-api-key)
+- An **OpenAI API key** - see [step 5](#5-obtain-an-openai-api-key)
 - Git (optional, for cloning)
 
 Verify your Python version:
@@ -185,12 +185,12 @@ python3 --version
 ### Visual Studio Code Setup
 
 1. Open VS Code.
-2. `File → Open Folder…` and select the `ai-chat-website` folder.
+2. `File -> Open Folder…` and select the `ai-chat-website` folder.
 3. Install the recommended extensions when prompted (or manually install **Python**, and optionally **Pylance** and **Prettier**).
 4. Open a terminal inside VS Code: `` Ctrl+` `` (Windows/Linux) or `` Cmd+` `` (macOS).
 5. Follow steps 2–6 below directly in that integrated terminal.
 
-> 💡 Once you've created your virtual environment (next step), select it as the interpreter: press `Ctrl+Shift+P` → **"Python: Select Interpreter"** → choose `./venv/bin/python` (or `.\venv\Scripts\python.exe` on Windows).
+> 💡 Once you've created your virtual environment (next step), select it as the interpreter: press `Ctrl+Shift+P` -> **"Python: Select Interpreter"** -> choose `./venv/bin/python` (or `.\venv\Scripts\python.exe` on Windows).
 
 ### 1. Clone the repository
 
@@ -248,7 +248,7 @@ Open `.env` in VS Code and set at minimum:
 OPENAI_API_KEY=sk-your-real-key-here
 ```
 
-Review the other variables (model, temperature, system prompt, port, etc.) and adjust as needed — every option is documented with inline comments in `.env.example`.
+Review the other variables (model, temperature, system prompt, port, etc.) and adjust as needed - every option is documented with inline comments in `.env.example`.
 
 > ⚠️ **Never commit your `.env` file.** It's already excluded via `.gitignore`.
 
@@ -256,10 +256,10 @@ Review the other variables (model, temperature, system prompt, port, etc.) and a
 
 1. Go to [platform.openai.com](https://platform.openai.com/) and sign up or log in.
 2. Navigate to **[API Keys](https://platform.openai.com/api-keys)** in the left sidebar.
-3. Click **"Create new secret key"**, name it (e.g. `ai-chat-website-dev`), and copy it immediately — it's shown only once.
+3. Click **"Create new secret key"**, name it (e.g. `ai-chat-website-dev`), and copy it immediately - it's shown only once.
 4. Paste it into `.env` as `OPENAI_API_KEY`.
-5. Make sure your OpenAI account has billing set up under **Settings → Billing** — the API is metered and requires an active payment method for most usage tiers.
-6. (Optional) Set a usage limit under **Settings → Limits** to control spend while developing.
+5. Make sure your OpenAI account has billing set up under **Settings -> Billing** - the API is metered and requires an active payment method for most usage tiers.
+6. (Optional) Set a usage limit under **Settings -> Limits** to control spend while developing.
 
 ### 6. Run the application
 
@@ -285,7 +285,7 @@ You should see output similar to:
 
 Open **http://localhost:5000** in your browser. 🎉
 
-To run and debug from inside VS Code instead, press `F5` (or `Run → Start Debugging`) — VS Code will prompt you to create a launch configuration; choose **"Flask"** and it will pick up `app.py` automatically.
+To run and debug from inside VS Code instead, press `F5` (or `Run -> Start Debugging`) - VS Code will prompt you to create a launch configuration; choose **"Flask"** and it will pick up `app.py` automatically.
 
 ## Usage Guide
 
@@ -317,7 +317,7 @@ To run and debug from inside VS Code instead, press `F5` (or `Run → Start Debu
 |---|---|---|
 | `OPENAI_API_KEY is not configured` on startup | `.env` missing or key not set | Run `cp .env.example .env` and set a real key |
 | `401 Unauthorized` from OpenAI | Invalid or revoked API key | Generate a new key at platform.openai.com |
-| `429 Too Many Requests` / rate limit toast | Exceeded your plan's rate limit, or no billing configured | Check **Settings → Billing** and **Limits** on OpenAI; wait and retry |
+| `429 Too Many Requests` / rate limit toast | Exceeded your plan's rate limit, or no billing configured | Check **Settings -> Billing** and **Limits** on OpenAI; wait and retry |
 | Blank page / static files 404 | App not started from the project root | Always run `python app.py` from inside `ai-chat-website/` |
 | `ModuleNotFoundError: No module named 'flask'` | Virtual environment not activated, or dependencies not installed | Activate `venv` and re-run `pip install -r requirements.txt` |
 | Port already in use | Another process is using port 5000 | Set `FLASK_PORT=5001` (or any free port) in `.env` |
@@ -330,7 +330,7 @@ If you hit something not listed here, check the console (`Ctrl+Shift+I` in most 
 
 ## Screenshots
 
-> Add your own screenshots here once you have the app running locally — suggested shots below.
+> Add your own screenshots here once you have the app running locally - suggested shots below.
 
 ```
 docs/screenshots/light-mode.png     # Light mode, empty state
@@ -340,13 +340,13 @@ docs/screenshots/mobile.png         # Mobile responsive layout
 docs/screenshots/code-block.png     # Syntax-highlighted code block
 ```
 
-*(Markdown placeholders — replace with real images once captured, e.g. `![Dark mode](docs/screenshots/dark-mode.png)`.)*
+*(Markdown placeholders - replace with real images once captured, e.g. `![Dark mode](docs/screenshots/dark-mode.png)`.)*
 
 ## Deployment Guide
 
 This app ships with `gunicorn` for production WSGI serving. General steps for any Linux host (VM, container, or PaaS):
 
-1. **Set environment variables** on the host (do not ship `.env` to production — use your platform's secret manager, e.g. AWS Secrets Manager, Render/Heroku config vars, or a Docker `--env-file` supplied at deploy time).
+1. **Set environment variables** on the host (do not ship `.env` to production - use your platform's secret manager, e.g. AWS Secrets Manager, Render/Heroku config vars, or a Docker `--env-file` supplied at deploy time).
 2. **Install dependencies**: `pip install -r requirements.txt`.
 3. **Run with Gunicorn**, tuned for a streaming workload (use fewer, threaded workers so SSE connections aren't starved):
 
@@ -364,7 +364,7 @@ This app ships with `gunicorn` for production WSGI serving. General steps for an
    }
    ```
 
-5. **Persist `data/`** on a durable volume (or migrate `conversation.py` to a managed database — see [Future Improvements](#future-improvements)) so conversation history survives redeploys.
+5. **Persist `data/`** on a durable volume (or migrate `conversation.py` to a managed database - see [Future Improvements](#future-improvements)) so conversation history survives redeploys.
 6. **Set `FLASK_DEBUG=False`** and a strong, random `FLASK_SECRET_KEY` in production.
 7. **Containerizing?** A minimal `Dockerfile` looks like:
 
@@ -391,7 +391,7 @@ This app ships with `gunicorn` for production WSGI serving. General steps for an
 - **Secrets**: The OpenAI API key and Flask secret key are read exclusively from environment variables (`config.py`). Never hardcode secrets in source, and never commit `.env`.
 - **Input validation**: Message length is capped server-side (`app.py`, 20,000 characters) and all JSON bodies are parsed defensively (`silent=True` + explicit checks) to avoid unhandled exceptions on malformed input.
 - **Output handling**: Assistant Markdown is rendered to HTML; if you deploy this publicly, consider adding an HTML sanitizer (e.g. `bleach`) as a defense-in-depth layer around `render_markdown()` in `utils.py`, since model output is technically user-influenced content.
-- **Rate limiting**: Not included by default — for a public deployment, add a rate limiter (e.g. `Flask-Limiter`) in front of `/api/chat` to control cost and abuse.
+- **Rate limiting**: Not included by default - for a public deployment, add a rate limiter (e.g. `Flask-Limiter`) in front of `/api/chat` to control cost and abuse.
 - **CORS**: The app is same-origin (frontend and backend share one Flask app), so no CORS configuration is needed unless you split the frontend out separately.
 - **Transport security**: Always serve production traffic over HTTPS (terminate TLS at your reverse proxy/load balancer).
 - **Dependency hygiene**: `requirements.txt` pins exact versions; run `pip list --outdated` periodically and review release notes before upgrading, especially the `openai` SDK.
@@ -424,4 +424,4 @@ Please open an issue first for large or breaking changes so they can be discusse
 
 ## License
 
-Released under the [MIT License](LICENSE) — free to use, modify, and distribute, with attribution.
+Released under the [MIT License](LICENSE) - free to use, modify, and distribute, with attribution.
