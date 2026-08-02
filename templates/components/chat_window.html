@@ -1,0 +1,90 @@
+<!-- components/chat_window.html
+     Main chat panel: header, scrollable message list, and composer. -->
+<main class="chat-window">
+  <header class="chat-header">
+    <button id="mobileSidebarToggle" class="btn btn-icon mobile-only" aria-label="Open sidebar">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <div class="chat-header-title">
+      <h1 id="conversationTitle" contenteditable="false" spellcheck="false">New chat</h1>
+      <button id="renameBtn" class="btn btn-icon" title="Rename conversation" aria-label="Rename conversation">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="chat-header-actions">
+      <select id="modelSelect" class="model-select" title="Model" aria-label="Model">
+        <option value="{{ default_model }}">{{ default_model }}</option>
+        <option value="gpt-4.1">gpt-4.1</option>
+        <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+        <option value="gpt-4o">gpt-4o</option>
+        <option value="gpt-4o-mini">gpt-4o-mini</option>
+        <option value="o4-mini">o4-mini</option>
+      </select>
+      <label class="temperature-control" title="Sampling temperature">
+        <span>Temp</span>
+        <input type="range" id="temperatureSlider" min="0" max="2" step="0.1" value="{{ default_temperature }}" />
+        <span id="temperatureValue">{{ default_temperature }}</span>
+      </label>
+      <button id="clearBtn" class="btn btn-icon" title="Clear conversation" aria-label="Clear conversation">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="messageList" class="message-list" aria-live="polite">
+    <div id="emptyState" class="empty-state">
+      <div class="empty-state-icon">✨</div>
+      <h2>How can I help you today?</h2>
+      <p>Ask me anything — I can explain concepts, write and debug code, brainstorm ideas, or just chat.</p>
+      <div class="suggestion-grid">
+        <button class="suggestion-card" data-prompt="Explain how async/await works in JavaScript with a simple example.">
+          <strong>Explain a concept</strong>
+          <span>How async/await works in JavaScript</span>
+        </button>
+        <button class="suggestion-card" data-prompt="Write a Python function that checks if a string is a palindrome, with tests.">
+          <strong>Write code</strong>
+          <span>Python palindrome checker with tests</span>
+        </button>
+        <button class="suggestion-card" data-prompt="Give me 5 creative name ideas for a coffee shop that specializes in cold brew.">
+          <strong>Brainstorm</strong>
+          <span>Names for a cold brew coffee shop</span>
+        </button>
+        <button class="suggestion-card" data-prompt="Summarize the key differences between SQL and NoSQL databases in a table.">
+          <strong>Compare & summarize</strong>
+          <span>SQL vs NoSQL databases</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-to-bottom-wrapper">
+    <button id="scrollToBottomBtn" class="scroll-to-bottom-btn" aria-label="Scroll to bottom" hidden>
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <footer class="composer">
+    <div id="stopGenerationRow" class="stop-generation-row" hidden>
+      <button id="stopGenerationBtn" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+        Stop generating
+      </button>
+    </div>
+    <div class="composer-inner">
+      <textarea
+        id="messageInput"
+        class="composer-input"
+        placeholder="Message AI Assistant… (Shift+Enter for new line)"
+        rows="1"
+        maxlength="20000"
+        aria-label="Message input"
+      ></textarea>
+      <button id="sendBtn" class="btn btn-send" aria-label="Send message" disabled>
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="composer-footnote">AI can make mistakes. Verify important information. · <span id="charCount">0</span>/20000</p>
+  </footer>
+</main>

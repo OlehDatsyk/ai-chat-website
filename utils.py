@@ -109,7 +109,7 @@ def render_markdown(text: str) -> str:
             text,
             extensions=_MD_EXTENSIONS,
             extension_configs=_MD_EXTENSION_CONFIGS,
-            output_format="html5",
+            output_format="html",
         )
     except Exception:  # noqa: BLE001 - rendering must never crash the request
         logger.exception("Markdown rendering failed; falling back to escaped plain text.")

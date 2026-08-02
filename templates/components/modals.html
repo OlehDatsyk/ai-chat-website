@@ -1,0 +1,94 @@
+<!-- components/modals.html
+     Dialogs, toast container, and the <template> used to stamp out messages.
+     All are hidden by default and controlled entirely by chat.js. -->
+
+<!-- Rename conversation modal -->
+<div id="renameModal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
+    <h2 id="renameModalTitle">Rename conversation</h2>
+    <input type="text" id="renameInput" class="modal-input" maxlength="120" placeholder="Conversation title" />
+    <div class="modal-actions">
+      <button id="renameCancelBtn" class="btn btn-ghost">Cancel</button>
+      <button id="renameConfirmBtn" class="btn btn-primary">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete conversation confirmation modal -->
+<div id="deleteModal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <h2 id="deleteModalTitle">Delete conversation?</h2>
+    <p>This will permanently delete this conversation and all its messages. This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button id="deleteCancelBtn" class="btn btn-ghost">Cancel</button>
+      <button id="deleteConfirmBtn" class="btn btn-danger">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Clear conversation confirmation modal -->
+<div id="clearModal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <h2 id="clearModalTitle">Clear conversation?</h2>
+    <p>All messages in this conversation will be removed. This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button id="clearCancelBtn" class="btn btn-ghost">Cancel</button>
+      <button id="clearConfirmBtn" class="btn btn-danger">Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- Keyboard shortcuts modal -->
+<div id="shortcutsModal" class="modal-overlay" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
+    <h2 id="shortcutsModalTitle">Keyboard shortcuts</h2>
+    <table class="shortcuts-table">
+      <tbody>
+        <tr><td><kbd>Enter</kbd></td><td>Send message</td></tr>
+        <tr><td><kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>New line</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd></td><td>New chat</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></td><td>Toggle theme</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Stop generation / close dialog</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>/</kbd></td><td>Show this dialog</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Toggle sidebar</td></tr>
+      </tbody>
+    </table>
+    <div class="modal-actions">
+      <button id="shortcutsCloseBtn" class="btn btn-primary">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification container -->
+<div id="toastContainer" class="toast-container" aria-live="assertive"></div>
+
+<!-- Global loading overlay (initial page load / conversation switch) -->
+<div id="loadingOverlay" class="loading-overlay" hidden>
+  <div class="spinner" aria-label="Loading"></div>
+</div>
+
+<!-- Message template, cloned by chat.js for every user/assistant message -->
+<template id="messageTemplate">
+  <article class="message" data-role="">
+    <div class="message-avatar" aria-hidden="true"></div>
+    <div class="message-body">
+      <div class="message-meta">
+        <span class="message-author"></span>
+        <span class="message-time"></span>
+        <span class="message-stats"></span>
+      </div>
+      <div class="message-content"></div>
+      <div class="message-actions">
+        <button class="msg-action-btn copy-btn" title="Copy" aria-label="Copy message">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 012-2h10" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="msg-action-btn regenerate-btn" title="Regenerate response" aria-label="Regenerate response">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="msg-action-btn retry-btn" title="Retry" aria-label="Retry request" hidden>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M1 4v6h6M23 20v-6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 15a9 9 0 0014.85 3.36L23 14M1 10l4.64-4.36A9 9 0 0120.49 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </article>
+</template>

@@ -1,0 +1,38 @@
+<!-- components/sidebar.html
+     Conversation list sidebar. Populated dynamically by chat.js;
+     this markup provides the static shell and empty-state. -->
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <button id="newChatBtn" class="btn btn-primary btn-new-chat" title="New chat (Ctrl+Shift+O)">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>New chat</span>
+    </button>
+    <button id="sidebarToggleBtn" class="btn btn-icon sidebar-collapse-btn" title="Collapse sidebar" aria-label="Toggle sidebar">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="sidebar-search">
+    <input type="search" id="conversationSearch" placeholder="Search conversations…" aria-label="Search conversations" />
+  </div>
+
+  <nav id="conversationList" class="conversation-list" aria-label="Conversation history">
+    <p class="conversation-list-empty" id="conversationListEmpty">No conversations yet. Start a new chat!</p>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button id="themeToggleBtn" class="btn btn-ghost sidebar-footer-btn" title="Toggle dark / light mode (Ctrl+Shift+L)">
+      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="theme-label">Theme</span>
+    </button>
+    <button id="keyboardShortcutsBtn" class="btn btn-ghost sidebar-footer-btn" title="Keyboard shortcuts (Ctrl+/)">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M17 10h.01M7 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Shortcuts</span>
+    </button>
+    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost sidebar-footer-btn">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.22-3.37-1.22-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.34 1.12 2.91.85.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.32 9.32 0 015 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z" fill="currentColor"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</aside>

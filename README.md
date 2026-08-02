@@ -41,7 +41,7 @@ A modern, production-ready, ChatGPT-style web application built with **Flask** a
 It is built to the standard expected of a production codebase:
 
 - Clean, layered architecture (routes -> services -> persistence)
-- Type-hinted, documented, PEP 8–compliant Python
+- Type-hinted, documented, PEP 8-compliant Python
 - No hardcoded secrets - 100% environment-variable driven
 - Structured logging and consistent error handling throughout
 - A polished, accessible, responsive UI with dark/light themes
@@ -121,22 +121,22 @@ ai-chat-website/
 The application follows a simple, explicit **layered architecture**:
 
 ```
-┌───────────────────────────────────────────────────────────────┐
-│  Browser (vanilla JS, no framework)                           │
-│  chat.js  ──  theme.js  ──  markdown.js                       │
-└───────────────▲────────────────────────────────┬──────────────┘
-                │ JSON / SSE (fetch)             │
-┌───────────────┴────────────────────────────────▼──────────────┐
+┌─────────────────────────────────────────────────────────────┐
+│  Browser (vanilla JS, no framework)                          │
+│  chat.js  ──  theme.js  ──  markdown.js                      │
+└───────────────▲────────────────────────────────┬─────────────┘
+                 │ JSON / SSE (fetch)              │
+┌───────────────┴────────────────────────────────▼─────────────┐
 │  Flask routes  (app.py)                                       │
 │  - request validation, SSE orchestration, error translation   │
 └───────────────▲───────────────────────────────┬───────────────┘
-                 │                              │
-     ┌──────────┴──────────────┐      ┌─────────▼───────────────┐
-     │  conversation.py        │      │  ai_service.py          │
-     │  ConversationStore      │      │  OpenAI Responses API   │
-     │  (JSON-file persistence)│      │  wrapper (streaming)    │
-     └───────────┬─────────────┘      └──────────┬──────────────┘
-                 │                               │
+                 │                                │
+     ┌───────────┴───────────┐        ┌──────────▼───────────┐
+     │  conversation.py       │        │  ai_service.py        │
+     │  ConversationStore      │        │  OpenAI Responses API │
+     │  (JSON-file persistence)│        │  wrapper (streaming)  │
+     └───────────┬───────────┘        └──────────┬───────────┘
+                 │                                │
         data/conversations.json          OpenAI API (network)
 
      config.py  - single source of truth for all environment config
@@ -185,10 +185,10 @@ python3 --version
 ### Visual Studio Code Setup
 
 1. Open VS Code.
-2. `File -> Open Folder…` and select the `ai-chat-website` folder.
+2. `File -> Open Folder...` and select the `ai-chat-website` folder.
 3. Install the recommended extensions when prompted (or manually install **Python**, and optionally **Pylance** and **Prettier**).
 4. Open a terminal inside VS Code: `` Ctrl+` `` (Windows/Linux) or `` Cmd+` `` (macOS).
-5. Follow steps 2–6 below directly in that integrated terminal.
+5. Follow steps 2-6 below directly in that integrated terminal.
 
 > 💡 Once you've created your virtual environment (next step), select it as the interpreter: press `Ctrl+Shift+P` -> **"Python: Select Interpreter"** -> choose `./venv/bin/python` (or `.\venv\Scripts\python.exe` on Windows).
 
@@ -238,8 +238,8 @@ pip install -r requirements.txt
 Copy the example file and edit it:
 
 ```bash
-cp .env.example .env      # macOS / Linux
-copy .env.example .env    # Windows
+cp .env.example .env # macOS / Linux
+copy .env.example .env # Windows
 ```
 
 Open `.env` in VS Code and set at minimum:
@@ -333,11 +333,11 @@ If you hit something not listed here, check the console (`Ctrl+Shift+I` in most 
 > Add your own screenshots here once you have the app running locally - suggested shots below.
 
 ```
-docs/screenshots/light-mode.png     # Light mode, empty state
-docs/screenshots/dark-mode.png      # Dark mode, active conversation
-docs/screenshots/streaming.png      # Mid-stream response with typing caret
-docs/screenshots/mobile.png         # Mobile responsive layout
-docs/screenshots/code-block.png     # Syntax-highlighted code block
+docs/screenshots/light-mode.png # Light mode, empty state
+docs/screenshots/dark-mode.png # Dark mode, active conversation
+docs/screenshots/streaming.png # Mid-stream response with typing caret
+docs/screenshots/mobile.png # Mobile responsive layout
+docs/screenshots/code-block.png # Syntax-highlighted code block
 ```
 
 *(Markdown placeholders - replace with real images once captured, e.g. `![Dark mode](docs/screenshots/dark-mode.png)`.)*

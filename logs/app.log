@@ -1,0 +1,14 @@
+2026-07-22 19:45:54 | WARNING  | ai_chat_website | Configuration warning: OPENAI_API_KEY is not set. Copy .env.example to .env and add your key.
+2026-07-22 19:46:01 | WARNING  | ai_chat_website | Configuration warning: OPENAI_API_KEY is not set. Copy .env.example to .env and add your key.
+2026-07-22 19:46:57 | WARNING  | ai_chat_website | Configuration warning: OPENAI_API_KEY is not set. Copy .env.example to .env and add your key.
+2026-07-22 19:47:03 | WARNING  | ai_chat_website | Configuration warning: OPENAI_API_KEY is not set. Copy .env.example to .env and add your key.
+2026-07-22 19:47:22 | INFO     | ai_chat_website | Created conversation c7d84f6555c0429998a96cada813d4e6 (New Conversation)
+2026-07-22 19:49:59 | INFO     | ai_chat_website | Loaded 1 conversation(s) from C:\Users\rader\OneDrive\Desktop\Work\Stage 7\ai-chat-website\data\conversations.json
+2026-07-22 19:49:59 | WARNING  | ai_chat_website | Configuration warning: OPENAI_API_KEY is not set. Copy .env.example to .env and add your key.
+2026-07-22 19:50:07 | INFO     | ai_chat_website | Loaded 1 conversation(s) from C:\Users\rader\OneDrive\Desktop\Work\Stage 7\ai-chat-website\data\conversations.json
+2026-07-22 19:50:07 | WARNING  | ai_chat_website | Configuration warning: OPENAI_API_KEY is not set. Copy .env.example to .env and add your key.
+2026-07-22 19:51:30 | INFO     | ai_chat_website | Loaded 1 conversation(s) from C:\Users\rader\OneDrive\Desktop\Work\Stage 7\ai-chat-website\data\conversations.json
+2026-07-22 19:51:36 | INFO     | ai_chat_website | Loaded 1 conversation(s) from C:\Users\rader\OneDrive\Desktop\Work\Stage 7\ai-chat-website\data\conversations.json
+2026-07-22 19:51:41 | INFO     | ai_chat_website | Created conversation ce43bc046fe040039bf69c9df5f660ed (New Conversation)
+2026-07-22 19:51:56 | ERROR    | ai_chat_website | OpenAI API error: You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.
+2026-07-22 19:52:16 | ERROR    | ai_chat_website | OpenAI API error: You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.
