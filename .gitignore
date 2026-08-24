@@ -1,9 +1,4 @@
-# --- Environment & secrets ---
-.env
-.env.local
-.env.*.local
-
-# --- Python ---
+# ---- Python ----
 __pycache__/
 *.py[cod]
 *$py.class
@@ -13,46 +8,50 @@ build/
 dist/
 *.egg-info/
 .eggs/
-.installed.cfg
-*.egg
 
-# --- Virtual environments ---
+# ---- Virtual Environments ----
 venv/
 .venv/
 env/
 ENV/
-env.bak/
-venv.bak/
 
-# --- Flask / app runtime ---
-instance/
-.webassets-cache
-flask_session/
+# ---- Environment Variables ----
+.env
+.env.local
+*.env.backup
 
-# --- Data / logs (generated at runtime) ---
-data/*.json
+# ---- Logs ----
 logs/
 *.log
 
-# --- VS Code ---
-.vscode/*
-!.vscode/settings.json
-!.vscode/launch.json
-!.vscode/extensions.json
+# ---- SQLite Database ----
+*.db
+*.sqlite
+*.sqlite3
 
-# --- OS files ---
+# ---- Uploaded Documents ----
+uploads/
+!uploads/.gitkeep
+
+# ---- Vector Database Data ----
+chroma_data/
+qdrant_data/
+*.index
+
+# ---- OS Files ----
 .DS_Store
 Thumbs.db
 
-# --- Testing / coverage ---
+# ---- IDE ----
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# ---- Testing ----
 .pytest_cache/
 .coverage
 htmlcov/
-.tox/
-.mypy_cache/
-.ruff_cache/
 
-# --- Editors ---
-*.swp
-*.swo
-.idea/
+# ---- Distribution / packaging ----
+*.egg

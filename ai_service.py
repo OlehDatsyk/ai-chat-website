@@ -111,7 +111,7 @@ def stream_chat_completion(
     }
 
     if json_mode:
-        # Structured JSON output — the model is constrained to emit valid JSON.
+        # Structured JSON output - the model is constrained to emit valid JSON.
         request_kwargs["text"] = {"format": {"type": "json_object"}}
 
     start = time.perf_counter()

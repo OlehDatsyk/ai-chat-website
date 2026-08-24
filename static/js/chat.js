@@ -5,7 +5,7 @@
  * streaming consumption, and all DOM/event wiring for the chat UI.
  *
  * Organized as a single IIFE with a small internal `state` object rather
- * than a framework — this is intentionally dependency-free vanilla JS.
+ * than a framework - this is intentionally dependency-free vanilla JS.
  */
 (function () {
   "use strict";
@@ -463,7 +463,7 @@
         contentEl.innerHTML = data.html;
       }
     } catch (err) {
-      // Non-fatal — the client-rendered markdown remains displayed.
+      // Non-fatal - the client-rendered markdown remains displayed.
       console.warn("Server-side markdown render failed, keeping client render.", err);
     }
   }

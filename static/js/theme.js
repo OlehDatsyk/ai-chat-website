@@ -28,7 +28,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch (e) {
-      /* localStorage unavailable (private mode, etc.) — theme just won't persist */
+      /* localStorage unavailable (private mode, etc.) - theme just won't persist */
     }
   }
 

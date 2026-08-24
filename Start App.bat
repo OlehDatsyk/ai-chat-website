@@ -3,9 +3,9 @@ setlocal EnableExtensions EnableDelayedExpansion
 title AI Chat Website - Startup
 cd /d "%~dp0"
 
-echo ============================================================
-echo   AI Chat Website - Startup
-echo ============================================================
+echo =======================================================
+echo   AI Chat Website - Startup (Was made by Oleh Datsyk)
+echo =======================================================
 echo.
 
 REM ---------------------------------------------------------------

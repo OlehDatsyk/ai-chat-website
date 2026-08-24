@@ -39,7 +39,7 @@ def setup_logging() -> logging.Logger:
     logger = logging.getLogger(_LOGGER_NAME)
 
     if logger.handlers:
-        # Already configured (e.g. reloader re-import) — avoid duplicate handlers.
+        # Already configured (e.g. reloader re-import) - avoid duplicate handlers.
         return logger
 
     level = getattr(logging, config.LOG_LEVEL.upper(), logging.INFO)
@@ -62,7 +62,7 @@ def setup_logging() -> logging.Logger:
         logger.addHandler(file_handler)
     except OSError:
         # File logging is best-effort; console logging still works.
-        logger.warning("Could not open log file at %s — file logging disabled.", config.LOG_FILE)
+        logger.warning("Could not open log file at %s - file logging disabled.", config.LOG_FILE)
 
     logger.propagate = False
     return logger
@@ -146,7 +146,7 @@ def trim_history(messages: list[dict], max_messages: int | None = None) -> list[
 def estimate_tokens(text: str) -> int:
     """Very rough token estimate (~4 characters per token) for UI display purposes only.
 
-    This is NOT used for billing or context-window enforcement — the OpenAI
+    This is NOT used for billing or context-window enforcement - the OpenAI
     API returns authoritative token usage figures, which take priority
     wherever available.
     """

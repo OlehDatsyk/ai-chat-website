@@ -6,7 +6,7 @@ Conversation persistence layer.
 Conversations are stored as JSON on disk (see `config.CONVERSATIONS_DB_PATH`).
 This keeps the project dependency-free (no database server required) while
 still surviving app restarts. The `ConversationStore` class is the single
-point of access — swap its internals for a real database (SQLite, Postgres,
+point of access - swap its internals for a real database (SQLite, Postgres,
 Redis, ...) in production without touching any calling code, since callers
 only depend on this class's public interface (Dependency Inversion).
 """
@@ -107,7 +107,7 @@ class ConversationStore:
             }
             logger.info("Loaded %d conversation(s) from %s", len(self._conversations), self._db_path)
         except (json.JSONDecodeError, OSError, KeyError) as exc:
-            logger.error("Failed to load conversations DB (%s) — starting fresh: %s", self._db_path, exc)
+            logger.error("Failed to load conversations DB (%s) - starting fresh: %s", self._db_path, exc)
             self._conversations = {}
 
     def _flush(self) -> None:
@@ -216,7 +216,7 @@ class ConversationStore:
 
             # Auto-title new conversations from the first user message.
             if role == "user" and conv.title == "New Conversation":
-                conv.title = (content.strip()[:50] + ("…" if len(content.strip()) > 50 else "")) or conv.title
+                conv.title = (content.strip()[:50] + ("..." if len(content.strip()) > 50 else "")) or conv.title
 
             self._flush()
             return message

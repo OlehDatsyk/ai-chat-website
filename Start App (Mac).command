@@ -7,9 +7,9 @@
 # Move to the folder this script lives in, no matter where it's launched from.
 cd "$(cd "$(dirname "$0")" && pwd)" || exit 1
 
-echo "============================================================"
-echo "  AI Chat Website - Startup"
-echo "============================================================"
+echo "======================================================="
+echo "  AI Chat Website - Startup (Was made by Oleh Datsyk)"
+echo "======================================================="
 echo
 
 # ---------------------------------------------------------------

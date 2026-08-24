@@ -3,7 +3,7 @@ config.py
 =========
 Centralized, type-safe application configuration.
 
-All environment-dependent values are loaded here — once — from the process
+All environment-dependent values are loaded here - once - from the process
 environment (populated from `.env` via python-dotenv). No other module should
 call `os.getenv` directly; they should import `config` instead. This keeps
 secrets and tunables in a single, auditable location (12-factor app style).

@@ -11,7 +11,7 @@
  * horizontal rules.
  *
  * For the authoritative, richer rendering (server-side, backed by Python's
- * `markdown` + Pygments), see the `/api/render_markdown` endpoint in app.py —
+ * `markdown` + Pygments), see the `/api/render_markdown` endpoint in app.py -
  * chat.js swaps the client-rendered HTML for the server-rendered version
  * once a message finishes streaming.
  *
