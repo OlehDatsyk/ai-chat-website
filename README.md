@@ -1,5 +1,9 @@
 # 🤖 AI Chat Website
 
+> **Live demo:** [ai-chat-website-rrna.onrender.com](https://ai-chat-website-rrna.onrender.com) · **Repository:** [OlehDatsyk/ai-chat-website](https://github.com/OlehDatsyk/ai-chat-website)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 A modern, production-ready, ChatGPT-style web application built with **Flask** and the **OpenAI Responses API**. Streaming responses, full conversation management, Markdown + syntax-highlighted rendering, dark/light themes, and a clean, extensible architecture - ready to open in Visual Studio Code and run in minutes.
 
 ![status](https://img.shields.io/badge/status-production--ready-brightgreen) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
