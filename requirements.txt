@@ -1,5 +1,5 @@
 Flask==3.0.3
-openai==1.51.2
+openai==3.76.1
 python-dotenv==1.0.1
 markdown==3.6
 Pygments==2.18.0
