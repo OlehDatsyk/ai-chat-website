@@ -24,6 +24,9 @@ ENV/
 logs/
 *.log
 
+# ---- Local chat history (created by the app) ----
+data/conversations.json
+
 # ---- SQLite Database ----
 *.db
 *.sqlite
