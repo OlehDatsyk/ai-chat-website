@@ -165,7 +165,6 @@ The application follows a simple, explicit **layered architecture**:
 | Markdown rendering| `markdown` (server) + a dependency-free custom renderer (client) |
 | Syntax highlighting| `Pygments` (server) with matching CSS classes reused client-side |
 | Config management | `python-dotenv`                                          |
-| HTTP (extensible) | `requests`                                               |
 | Persistence       | JSON file (`data/conversations.json`) - swappable         |
 | Deployment        | `gunicorn` (WSGI) - see [Deployment Guide](#deployment-guide) |
 
