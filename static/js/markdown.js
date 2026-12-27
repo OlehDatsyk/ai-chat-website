@@ -87,32 +87,39 @@
 
   // --- Inline rendering -----------------------------------------------------
   function renderInline(text) {
-    let out = escapeHtml(text);
+    // Code spans and the tags made for links and images are set aside
+    // before emphasis runs, so `__init__`, snake_case names and URLs with
+    // underscores (or target="_blank") are not turned into <em>/<strong>.
+    const held = [];
+    const hold = (html) => `\u0000${held.push(html) - 1}\u0000`;
 
+    let out = escapeHtml(text.replace(/\u0000/g, ""));
+
+    // Inline code
+    out = out.replace(/`([^`]+)`/g, (_, code) => hold(`<code>${code}</code>`));
     // Images: ![alt](src)
     out = out.replace(
       /!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g,
-      (_, alt, src) => `<img src="${safeUrl(src)}" alt="${alt}" loading="lazy" />`
+      (_, alt, src) => hold(`<img src="${safeUrl(src)}" alt="${alt}" loading="lazy" />`)
     );
-    // Links: [text](href)
+    // Links: [text](href) - the text may still carry emphasis
     out = out.replace(
       /\[([^\]]+)\]\(([^)\s]+)\)/g,
-      (_, text, href) => `<a href="${safeUrl(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`
+      (_, label, href) => hold(`<a href="${safeUrl(href)}" target="_blank" rel="noopener noreferrer">`) + label + hold("</a>")
     );
     // Bold+italic
     out = out.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
     // Bold
     out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    out = out.replace(/__([^_]+)__/g, "<strong>$1</strong>");
-    // Italic
-    out = out.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, "<em>$1</em>");
-    out = out.replace(/(?<!_)_([^_\n]+)_(?!_)/g, "<em>$1</em>");
+    out = out.replace(/(?<!\w)__([^_]+)__(?!\w)/g, "<strong>$1</strong>");
+    // Italic (not across spaces, as in a * b * c; underscores inside a word,
+    // as in snake_case, are left alone)
+    out = out.replace(/(?<!\*)\*(?![\s*])([^*\n]*?[^\s*])\*(?!\*)/g, "<em>$1</em>");
+    out = out.replace(/(?<![\w_])_([^_\n]+)_(?![\w_])/g, "<em>$1</em>");
     // Strikethrough
     out = out.replace(/~~([^~]+)~~/g, "<del>$1</del>");
-    // Inline code
-    out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
 
-    return out;
+    return out.replace(/\u0000(\d+)\u0000/g, (_, i) => held[Number(i)]);
   }
 
   function renderTable(lines) {
