@@ -24,3 +24,5 @@ jobs:
       - run: python -m pytest -q
       - name: Test the browser-side Markdown renderer
         run: node --test "tests/js/*.test.mjs"
+      - name: Audit dependencies for known vulnerabilities
+        run: pip install pip-audit && pip-audit -r requirements-dev.txt
