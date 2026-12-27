@@ -178,7 +178,7 @@ def stream_chat_completion(
     except APIError as exc:
         logger.error("OpenAI API error: %s", exc)
         yield StreamEvent(type="error", message="An unexpected error occurred while contacting the AI provider.")
-    except Exception as exc:  # noqa: BLE001
+    except Exception:  # noqa: BLE001
         logger.exception("Unexpected error during streaming completion.")
         yield StreamEvent(type="error", message="An unexpected server error occurred.")
 
