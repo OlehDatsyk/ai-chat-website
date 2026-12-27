@@ -394,7 +394,7 @@ This app ships with `gunicorn` for production WSGI serving. General steps for an
 
 - **Secrets**: The OpenAI API key and Flask secret key are read exclusively from environment variables (`config.py`). Never hardcode secrets in source, and never commit `.env`.
 - **Input validation**: Message length is capped server-side (`app.py`, 20,000 characters) and all JSON bodies are parsed defensively (`silent=True` + explicit checks) to avoid unhandled exceptions on malformed input.
-- **Output handling**: Assistant Markdown is rendered to HTML; if you deploy this publicly, consider adding an HTML sanitizer (e.g. `bleach`) as a defense-in-depth layer around `render_markdown()` in `utils.py`, since model output is technically user-influenced content.
+- **Output handling**: Assistant Markdown is rendered to HTML, and model output is user-influenced content, so both renderers treat it as untrusted: `render_markdown()` in `utils.py` shows raw HTML as text and keeps only harmless attributes (no `on*` handlers, no `javascript:`/`data:` links or images), and `static/js/markdown.js` escapes everything and drops unsafe link and image URLs.
 - **Rate limiting**: Not included by default - for a public deployment, add a rate limiter (e.g. `Flask-Limiter`) in front of `/api/chat` to control cost and abuse.
 - **CORS**: The app is same-origin (frontend and backend share one Flask app), so no CORS configuration is needed unless you split the frontend out separately.
 - **Transport security**: Always serve production traffic over HTTPS (terminate TLS at your reverse proxy/load balancer).
