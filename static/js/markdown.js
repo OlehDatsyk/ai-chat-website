@@ -28,6 +28,16 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
+  // Links and images come from model replies, so only relative URLs and
+  // http(s)/mailto are kept; javascript:, data: and the like become "#".
+  // `url` is already escaped, so it holds no entity that could spell a scheme.
+  const SAFE_SCHEMES = ["http", "https", "mailto"];
+  const safeUrl = (url) => {
+    const plain = url.replace(/[\u0000-\u0020\u007f]/g, "").toLowerCase();
+    const scheme = /^([a-z][a-z0-9+.\-]*):/.exec(plain);
+    return !scheme || SAFE_SCHEMES.includes(scheme[1]) ? url : "#";
+  };
+
   // --- Minimal syntax highlighter -----------------------------------------
   // Token-based, regex-driven highlighter covering common languages well
   // enough for readability (not a full grammar). Emits Pygments-compatible
@@ -80,11 +90,14 @@
     let out = escapeHtml(text);
 
     // Images: ![alt](src)
-    out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, '<img src="$2" alt="$1" loading="lazy" />');
+    out = out.replace(
+      /!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g,
+      (_, alt, src) => `<img src="${safeUrl(src)}" alt="${alt}" loading="lazy" />`
+    );
     // Links: [text](href)
     out = out.replace(
       /\[([^\]]+)\]\(([^)\s]+)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+      (_, text, href) => `<a href="${safeUrl(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`
     );
     // Bold+italic
     out = out.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");

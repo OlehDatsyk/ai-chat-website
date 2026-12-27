@@ -14,13 +14,18 @@ Shared utility functions used across the application:
 from __future__ import annotations
 
 import functools
+import html
 import logging
+import re
 import time
 from logging.handlers import RotatingFileHandler
 from typing import Any, Callable, TypeVar
 
 import markdown as md
 from flask import jsonify
+from markdown.extensions import Extension
+from markdown.treeprocessors import Treeprocessor
+from markdown.util import AMP_SUBSTITUTE
 from pygments.formatters import HtmlFormatter
 
 from config import config
@@ -75,7 +80,50 @@ logger = setup_logging()
 # Markdown / syntax highlighting
 # --------------------------------------------------------------------------
 
+# Model replies (and anything pasted into a prompt that the model repeats)
+# are untrusted, and the browser inserts the rendered HTML with innerHTML.
+_SAFE_URL_SCHEMES = {"http", "https", "mailto"}
+_ALLOWED_ATTRIBUTES = {"id", "class", "href", "src", "alt", "title", "start"}
+_TABLE_ALIGN_STYLE = re.compile(r"text-align: (left|right|center);?")
+
+
+def is_safe_url(url: str) -> bool:
+    """True for relative URLs and http(s)/mailto links; False for javascript:, data: and the like."""
+    plain = html.unescape(url.replace(AMP_SUBSTITUTE, "&"))
+    plain = re.sub(r"[\x00-\x20\x7f]", "", plain).lower()  # browsers ignore these inside a scheme
+    scheme = re.match(r"([a-z][a-z0-9+.\-]*):", plain)
+    return scheme is None or scheme.group(1) in _SAFE_URL_SCHEMES
+
+
+class _SafeAttributes(Treeprocessor):
+    """Keep only harmless attributes: no on* handlers or styles (attr_list
+    lets Markdown set any attribute) and no script URLs in links or images."""
+
+    def run(self, root):
+        for element in root.iter():
+            for name, value in list(element.attrib.items()):
+                if name in ("href", "src"):
+                    keep = is_safe_url(value)
+                elif name == "style":  # the tables extension aligns columns this way
+                    keep = element.tag in ("th", "td") and bool(_TABLE_ALIGN_STYLE.fullmatch(value))
+                else:
+                    keep = name in _ALLOWED_ATTRIBUTES
+                if not keep:
+                    del element.attrib[name]
+
+
+class _SafeMarkdown(Extension):
+    """Show raw HTML as text instead of passing it through, and clean attributes."""
+
+    def extendMarkdown(self, md_instance):
+        md_instance.preprocessors.deregister("html_block")
+        md_instance.inlinePatterns.deregister("html")
+        # After every other treeprocessor, including attr_list and unescape.
+        md_instance.treeprocessors.register(_SafeAttributes(md_instance), "safe_attributes", -1)
+
+
 _MD_EXTENSIONS = [
+    _SafeMarkdown(),
     "fenced_code",
     "codehilite",
     "tables",
@@ -95,7 +143,7 @@ _MD_EXTENSION_CONFIGS = {
 
 
 def render_markdown(text: str) -> str:
-    """Render raw Markdown text to sanitized-ish HTML with Pygments code highlighting.
+    """Render raw Markdown text to safe HTML with Pygments code highlighting.
 
     Uses the `markdown` library with the `codehilite` extension, which delegates
     fenced-code-block highlighting to Pygments. The resulting HTML uses CSS
